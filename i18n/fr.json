@@ -1,0 +1,88 @@
+{
+  "menu": {
+    "titre": "LLM Quest",
+    "sousTitre": "Construis ton propre modèle de langage",
+    "progression": "Progression globale",
+    "niveauxDebloques": "niveaux débloqués"
+  },
+  "niveaux": {
+    "tokenization": {
+      "titre": "Tokenization",
+      "description": "Découpe le texte en unités que la machine peut comprendre",
+      "concept": "Tokens & Vocabulaire"
+    },
+    "embeddings": {
+      "titre": "Embeddings",
+      "description": "Représente les mots comme des points dans l'espace vectoriel",
+      "concept": "Vecteurs & Similarité"
+    },
+    "attention": {
+      "titre": "Attention",
+      "description": "Quels mots influencent quels autres mots ?",
+      "concept": "Self-Attention & Scores"
+    },
+    "transformer": {
+      "titre": "Transformer Block",
+      "description": "Empile les couches et ajoute les résidus",
+      "concept": "Architecture & Résidus"
+    },
+    "training": {
+      "titre": "Training Loop",
+      "description": "Minimise la loss par descente de gradient",
+      "concept": "Loss & Backpropagation"
+    },
+    "finetuning": {
+      "titre": "Fine-tuning & RLHF",
+      "description": "Spécialise le modèle pour une tâche précise",
+      "concept": "RLHF & Adaptation"
+    }
+  },
+  "tokenization": {
+    "titre": "Tokenization",
+    "etape1": {
+      "titre": "Découverte — Tokenize toi-même",
+      "instruction": "Clique entre les caractères pour placer tes séparateurs. Tu crées ta propre stratégie de tokenization !",
+      "boutonValider": "Valider ma tokenization",
+      "labelVocab": "Taille du vocabulaire",
+      "labelTokens": "Tokens produits"
+    },
+    "etape2": {
+      "titre": "Comparaison des stratégies",
+      "instruction": "Observe les trois stratégies sur la même phrase, puis réponds aux questions.",
+      "questions": [
+        {
+          "question": "Quelle stratégie produit le plus petit vocabulaire ?",
+          "bonneReponse": "mot",
+          "explication": "La tokenization par mot crée un token par mot unique. Sur un corpus limité, c'est peu de tokens différents — mais ça explose sur de grands corpus !"
+        },
+        {
+          "question": "Quelle stratégie gère le mieux les mots inconnus ?",
+          "bonneReponse": "caractere",
+          "explication": "La tokenization caractère par caractère peut toujours représenter n'importe quel texte : elle n'a jamais de token 'inconnu'. En revanche, les séquences sont très longues."
+        },
+        {
+          "question": "Quelle stratégie offre le meilleur compromis vocabulaire / longueur ?",
+          "bonneReponse": "bpe",
+          "explication": "BPE (Byte Pair Encoding) fusionne les paires de caractères les plus fréquentes. Il crée un vocabulaire compact et gère bien les mots rares via des sous-unités. C'est la stratégie de GPT-2, GPT-4, LLaMA..."
+        }
+      ]
+    },
+    "etape3": {
+      "titre": "Puzzle BPE — Fusionne les paires",
+      "instruction": "Choisis quelle paire fusionner en premier. L'algorithme BPE sélectionne toujours la paire la plus fréquente.",
+      "boutonFusionner": "Fusionner",
+      "labelCorpus": "Corpus d'entraînement",
+      "labelFusions": "Fusions effectuées"
+    }
+  },
+  "commun": {
+    "suivant": "Suivant",
+    "precedent": "Précédent",
+    "valider": "Valider",
+    "rejouer": "Rejouer",
+    "score": "Score",
+    "verrou": "Verrouillé",
+    "etape": "Étape",
+    "sur": "sur"
+  }
+}

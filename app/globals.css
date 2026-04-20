@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* === Palette LLM Quest === */
+:root {
+  --bg-deep: #080c18;
+  --bg-panel: #0d1326;
+  --bg-card: #111827;
+  --border: #1e2d4a;
+  --border-glow: #00ff9d33;
+  --accent-green: #00ff9d;
+  --accent-purple: #7c3aed;
+  --accent-blue: #3b82f6;
+  --accent-cyan: #06b6d4;
+  --text-primary: #e2e8f0;
+  --text-secondary: #64748b;
+  --text-muted: #334155;
+
+  /* Couleurs pour les tokens */
+  --token-1: #f59e0b;
+  --token-2: #10b981;
+  --token-3: #3b82f6;
+  --token-4: #ec4899;
+  --token-5: #8b5cf6;
+  --token-6: #ef4444;
+  --token-7: #06b6d4;
+  --token-8: #84cc16;
+}
+
+@theme inline {
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-card: var(--bg-card);
+  --color-accent-green: var(--accent-green);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-green);
+}
+
+/* Effet grille de fond (ambiance terminal/dashboard) */
+.bg-grid {
+  background-image: linear-gradient(
+      var(--border) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+/* Texte avec effet glow vert */
+.text-glow {
+  text-shadow: 0 0 20px var(--accent-green), 0 0 40px var(--accent-green);
+}
+
+/* Bordure animée pour les éléments actifs */
+.border-glow {
+  box-shadow: 0 0 0 1px var(--accent-green), 0 0 20px var(--border-glow);
+}
+
+/* Animation de scan terminal */
+@keyframes scan {
+  0% {
+    background-position: 0 -100%;
+  }
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+/* Animation glitch pour le titre */
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  10% { transform: translate(-2px, -1px); }
+  20% { transform: translate(2px, 1px); }
+  30% { transform: translate(-1px, 2px); }
+  40% { transform: translate(1px, -1px); }
+  50% { transform: translate(0); }
+}
+
+.animate-glitch {
+  animation: glitch 4s infinite;
+}
+
+/* Animation pulse pour les tokens */
+@keyframes token-pulse {
+  0%, 100% { transform: scale(1); box-shadow: none; }
+  50% { transform: scale(1.05); }
+}
